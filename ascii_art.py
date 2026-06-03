@@ -112,11 +112,10 @@ def render(text: str, emoji_set: list, colors: list, scale: int = 1):
         line = ""
         for bit in row:
             if bit == "1":
-                em = emoji_set[random.randint(0, len(emoji_set) - 1)]
+                em = random.choice(emoji_set)
                 line += color + em * scale
             else:
-                # 絵文字は全角なので空白も合わせる
-                em_width = 2  # 絵文字1つ ≈ 全角2文字
+                # 絵文字は全角なので空白も合わせる（絵文字1つ ≈ 全角2文字）
                 line += "  " * scale
         lines.append(line + RESET)
     # scale で縦方向を増やす
